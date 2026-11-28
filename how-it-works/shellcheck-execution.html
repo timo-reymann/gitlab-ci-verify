@@ -1086,6 +1086,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#which-scripts-are-analyzed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which scripts are analyzed
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1403,6 +1414,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#which-scripts-are-analyzed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which scripts are analyzed
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1500,6 +1522,13 @@ execution method differs:</p>
 <li>Linux: Creates a memory file descriptor that loads the entire binary in the RAM and executes it</li>
 </ul>
 <p>For efficiency reasons, the shellcheck instance is reused for all scripts discovered.</p>
+<h2 id="which-scripts-are-analyzed">Which scripts are analyzed</h2>
+<p>By default, the scripts from the <a href="include-resolution.html">virtual CI YAML</a> are analyzed: the entry file and all
+local includes. This includes files with a <a href="https://docs.gitlab.com/ci/inputs/"><code>spec</code> header</a>, such as CI/CD
+components in your own repository. Their <code>$[[ inputs.* ]]</code> expressions are analyzed as written, as only GitLab can
+resolve them.</p>
+<p>To also analyze scripts from remote includes and interpolated inputs, enable
+<a href="../usage/flags.html#shellcheck-for-the-merged-configuration-shellcheck-merged-yaml"><code>--shellcheck-merged-yaml</code></a>.</p>
 
 
 

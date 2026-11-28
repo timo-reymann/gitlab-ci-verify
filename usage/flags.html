@@ -580,6 +580,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#shellcheck-for-the-merged-configuration-shellcheck-merged-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShellCheck for the merged configuration (--shellcheck-merged-yaml)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1381,6 +1392,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#shellcheck-for-the-merged-configuration-shellcheck-merged-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShellCheck for the merged configuration (--shellcheck-merged-yaml)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1463,6 +1485,24 @@ feature branch, the validation fails or uses the stale component from the defaul
 In this mode the CI Lint API runs a pipeline simulation (dry run) instead of the static check:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gitlab-ci-verify<span class="w"> </span>--lint-ref<span class="w"> </span><span class="s2">"</span><span class="nv">$CI_COMMIT_REF_NAME</span><span class="s2">"</span>
 </span></code></pre></div>
+<h2 id="shellcheck-for-the-merged-configuration-shellcheck-merged-yaml">ShellCheck for the merged configuration (<code>--shellcheck-merged-yaml</code>)</h2>
+<p>By default, ShellCheck only analyzes scripts from your local files: the entry file and its local includes.
+This keeps every finding mapped to a file and line you can fix.</p>
+<p>Scripts that only exist after GitLab resolved the configuration aren't covered by that:</p>
+<ul>
+<li>jobs from CI/CD components, project, remote and template includes</li>
+<li>scripts with <code>$[[ inputs.* ]]</code> interpolations, which GitLab resolves</li>
+</ul>
+<p>Pass <code>--shellcheck-merged-yaml</code> to also analyze the <code>merged_yaml</code> returned by the CI Lint API:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gitlab-ci-verify<span class="w"> </span>--shellcheck-merged-yaml
+</span></code></pre></div>
+<p>Scripts that are identical to a local script, and lines that are unchanged compared to the local job, are skipped,
+so findings are not reported twice.</p>
+<p>The merged YAML contains no information about where a script came from. Findings from it are therefore marked with
+<code>merged:</code> in the message, and include the affected script line. They're reported for the job in your local files
+if it exists there, otherwise for the entry file without a line number.</p>
+<p>This requires the CI Lint API. When it isn't used (<code>--no-lint-api</code>, <code>--no-lint-api-in-ci</code>) or the pipeline is
+invalid, only local scripts are analyzed.</p>
 
 
 

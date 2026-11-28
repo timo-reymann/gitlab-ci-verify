@@ -1056,6 +1056,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How gitlab-ci-verify resolves includes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-with-a-spec-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files with a spec header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1462,6 +1479,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How gitlab-ci-verify resolves includes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-with-a-spec-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files with a spec header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1622,6 +1656,13 @@
 </tr>
 </tbody>
 </table>
+<h3 id="files-with-a-spec-header">Files with a <code>spec</code> header</h3>
+<p>GitLab CI files can start with a <a href="https://docs.gitlab.com/ci/inputs/"><code>spec</code> header</a>, separated from the
+configuration by <code>---</code>. gitlab-ci-verify follows the same rules as GitLab: when the first YAML document contains
+<code>spec</code>, the second document is the configuration, otherwise the first document is.</p>
+<p>For local includes with a header, only the configuration is added to the virtual CI YAML, so their jobs are checked
+locally as well. <code>$[[ inputs.* ]]</code> expressions stay as written. To let GitLab interpolate the inputs, these files
+are not inlined into the YAML sent to the Pipeline Lint API, it loads them via the include block instead.</p>
 <h2 id="limitations">Limitations</h2>
 <p>As gitlab-ci-verify cant apply the exact same logic as the Gitlab CI YAML resolver, it has some limitations:</p>
 <ul>
