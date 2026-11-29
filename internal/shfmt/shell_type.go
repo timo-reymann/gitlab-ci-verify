@@ -13,7 +13,7 @@ const (
 func (t ShellType) toShType() syntax.LangVariant {
 	switch t {
 	case ShellTypeAuto:
-		return syntax.LangAuto
+		return syntax.LangPOSIX
 
 	case ShellTypePosixCompliant:
 		return syntax.LangPOSIX
