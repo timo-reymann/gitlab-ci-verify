@@ -65,3 +65,23 @@ if it exists there, otherwise for the entry file without a line number.
 
 This requires the CI Lint API. When it isn't used (`--no-lint-api`, `--no-lint-api-in-ci`) or the pipeline is
 invalid, only local scripts are analyzed.
+
+## Formatting check (`--shfmt`)
+
+Pass `--shfmt` to verify that shell scripts match the output of [shfmt](https://github.com/mvdan/sh/blob/master/cmd/shfmt/shfmt.1.snd):
+
+```bash
+gitlab-ci-verify --shfmt
+```
+
+Every script that shfmt would reformat produces a finding (`FMT-1`, severity `style`). The finding message
+shows the unformatted and the formatted version of the affected lines.
+
+The check is off by default, so existing pipelines do not get new findings until you enable it.
+
+```bash
+gitlab-ci-verify --shfmt --exclude FMT-1
+```
+
+Formatting style options live in the `shellformat` section of the [config file](Config-file.md).
+Scripts with `$[[ inputs.* ]]` interpolations are not checked, because GitLab resolves those before the script runs.
