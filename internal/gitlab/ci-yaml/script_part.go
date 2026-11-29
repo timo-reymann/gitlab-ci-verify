@@ -45,6 +45,11 @@ func Concat(parts []ScriptPart) ([]ScriptPartLine, []byte) {
 // SplitContentLines from a part
 func (s *ScriptPart) SplitContentLines() []ScriptPartLine {
 	lines := strings.Split(s.Content, "\n")
+	// Block scalars keep their trailing newline, so the split produces a trailing empty line that is no real script line
+	if len(lines) > 0 && lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+
 	lineNo := 1
 	partLines := make([]ScriptPartLine, len(lines))
 	for idx, line := range lines {
