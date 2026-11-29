@@ -1,0 +1,12 @@
+build:
+  script:
+    - |
+      echo 'test'>foo
+      if true; then
+      echo hi
+      fi
+      case $x in
+      foo)
+      echo bar
+      ;;
+      esac

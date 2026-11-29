@@ -14,6 +14,7 @@ func AllChecks() []Check {
 
 func init() {
 	register(ShellScriptCheck{})
+	register(ShfmtFormatCheck{})
 	register(PipelineLintApiCheck{})
 	register(NewGitlabPagesJobCheck())
 	register(LocalIncludeGlobCheck{})
