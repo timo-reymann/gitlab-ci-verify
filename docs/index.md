@@ -10,6 +10,7 @@ Validate and lint your gitlab ci files using ShellCheck, the Gitlab API, curated
 ## Features
 
 - ShellCheck for scripts
+- Formatting checks for shell scripts with [shfmt](https://github.com/mvdan/sh), configurable via the [config file](usage/Config-file.md)
 - Validation against Pipeline Lint API for project
 - Curated checks for common mistakes (feel free to [contribute new ones](./extending/Add_check.md))
 - Automatic detection of the current gitlab project with an option to overwrite
