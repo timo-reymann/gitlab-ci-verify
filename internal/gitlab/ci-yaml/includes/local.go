@@ -43,6 +43,10 @@ func (l *LocalInclude) ResolvePath(projectDir, srcFile string) string {
 
 	// Relative paths should be resolved from the source file that includes them
 	srcDir := path.Dir(srcFile)
+	if path.IsAbs(srcDir) {
+		return path.Join(srcDir, l.Path)
+	}
+
 	return path.Join(projectDir, srcDir, l.Path)
 }
 

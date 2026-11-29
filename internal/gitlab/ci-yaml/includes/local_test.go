@@ -187,6 +187,44 @@ func TestLocalInclude_HasUnsupportedGlobChars(t *testing.T) {
 	}
 }
 
+func TestLocalInclude_ResolvePath(t *testing.T) {
+	tests := []struct {
+		name     string
+		path     string
+		srcFile  string
+		expected string
+	}{
+		{
+			name:     "relative include with relative source file resolves from the project root",
+			path:     "component.yml",
+			srcFile:  ".gitlab-ci.yml",
+			expected: "/project/root/component.yml",
+		},
+		{
+			name:     "relative include with absolute source file resolves from the source file directory",
+			path:     "component.yml",
+			srcFile:  "/project/root/.gitlab-ci.yml",
+			expected: "/project/root/component.yml",
+		},
+		{
+			name:     "absolute include resolves from the project root",
+			path:     "/.gitlab/ci/x.yml",
+			srcFile:  "/project/root/.gitlab-ci.yml",
+			expected: "/project/root/.gitlab/ci/x.yml",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			localInclude := &LocalInclude{Path: tt.path}
+			result := localInclude.ResolvePath("/project/root", tt.srcFile)
+			if result != tt.expected {
+				t.Fatalf("ResolvePath() = %v, want %v", result, tt.expected)
+			}
+		})
+	}
+}
+
 func TestLocalInclude_ResolvePaths(t *testing.T) {
 	// Create a temporary directory for testing
 	tempDir := t.TempDir()
