@@ -18,6 +18,10 @@ const ShfmtFormatFindingCode = "FMT-1"
 type ShfmtFormatCheck struct{}
 
 func (s ShfmtFormatCheck) Run(i *CheckInput) ([]CheckFinding, error) {
+	if !i.Configuration.Shfmt {
+		return []CheckFinding{}, nil
+	}
+
 	findings := make([]CheckFinding, 0)
 
 	for jobWithScripts := range ci_yaml2.ExtractScripts(i.VirtualCiYaml.Combined.ParsedYamlDoc) {

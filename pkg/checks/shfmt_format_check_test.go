@@ -44,9 +44,17 @@ func TestShfmtFormatCheck_Run(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			checkInput := createCheckInput(t, NewCiYamlFromFile(t, path.Join("test_data", "ci_yamls", tc.file)), path.Join("test_data", "ci_yamls"), tc.file)
+			checkInput.Configuration.Shfmt = true
 			VerifyFindings(t, tc.expectedFindings, CheckMustSucceed(c.Run(checkInput)))
 		})
 	}
+}
+
+func TestShfmtFormatCheck_RunDisabledByDefault(t *testing.T) {
+	c := ShfmtFormatCheck{}
+
+	checkInput := createCheckInput(t, NewCiYamlFromFile(t, path.Join("test_data", "ci_yamls", "withFormattingFinding.yml")), path.Join("test_data", "ci_yamls"), "withFormattingFinding.yml")
+	VerifyFindings(t, []CheckFinding{}, CheckMustSucceed(c.Run(checkInput)))
 }
 
 func uintVal(val uint) *uint { return &val }
@@ -56,6 +64,7 @@ func TestShfmtFormatCheck_RunWithFormattingOptions(t *testing.T) {
 	file := "withFormattingOptions.yml"
 
 	checkInput := createCheckInput(t, NewCiYamlFromFile(t, path.Join("test_data", "ci_yamls", file)), path.Join("test_data", "ci_yamls"), file)
+	checkInput.Configuration.Shfmt = true
 	checkInput.Configuration.ConfigFile = &config.Config{
 		Shellformat: &shfmt.FormattingOptions{
 			SpaceRedirects:   new(true),
