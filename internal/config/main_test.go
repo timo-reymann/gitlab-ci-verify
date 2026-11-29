@@ -109,6 +109,53 @@ func TestUnmarshalIgnoresUnknownSections(t *testing.T) {
 	}
 }
 
+func TestUnmarshalParsesAllSections(t *testing.T) {
+	data := []byte(`shellformat:
+  indent: 2
+shfmt:
+  enabled: true
+shellcheck:
+  flags: "-s sh"
+  merged_yaml: true
+checks:
+  severity: warning
+  exclude:
+    - SC-2086
+opa:
+  bundles:
+    - https://gitlab.example.com/policies/bundle.tar.gz
+`)
+
+	conf, err := Unmarshal(data)
+	if err != nil {
+		t.Fatalf("got error %v, want nil", err)
+	}
+
+	if conf.Shfmt == nil || conf.Shfmt.Enabled == nil || !*conf.Shfmt.Enabled {
+		t.Fatalf("got shfmt config %+v, want enabled true", conf.Shfmt)
+	}
+
+	if conf.Shellcheck == nil || conf.Shellcheck.Flags == nil || *conf.Shellcheck.Flags != "-s sh" {
+		t.Fatalf("got shellcheck config %+v, want flags -s sh", conf.Shellcheck)
+	}
+
+	if conf.Shellcheck.MergedYaml == nil || !*conf.Shellcheck.MergedYaml {
+		t.Fatalf("got shellcheck config %+v, want merged_yaml true", conf.Shellcheck)
+	}
+
+	if conf.Checks == nil || conf.Checks.Severity == nil || *conf.Checks.Severity != "warning" {
+		t.Fatalf("got checks config %+v, want severity warning", conf.Checks)
+	}
+
+	if len(conf.Checks.Exclude) != 1 || conf.Checks.Exclude[0] != "SC-2086" {
+		t.Fatalf("got checks exclude %v, want [SC-2086]", conf.Checks.Exclude)
+	}
+
+	if len(conf.Opa.Bundles) != 1 || conf.Opa.Bundles[0] != "https://gitlab.example.com/policies/bundle.tar.gz" {
+		t.Fatalf("got opa bundles %v, want one bundle url", conf.Opa.Bundles)
+	}
+}
+
 func boolPtrEqual(got, want *bool) bool {
 	if got == nil || want == nil {
 		return got == want
