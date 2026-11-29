@@ -2,6 +2,7 @@ package cli
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/spf13/pflag"
@@ -66,6 +67,84 @@ func TestIsCIEnv(t *testing.T) {
 				t.Errorf("IsCIEnv() = %v, want %v", got, tt.expected)
 			}
 		})
+	}
+}
+
+func TestLoadConfigFile(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	gitlabDir := filepath.Join(tmpDir, ".gitlab")
+	if err := os.Mkdir(gitlabDir, 0o755); err != nil {
+		t.Fatalf("failed to create test directory: %v", err)
+	}
+
+	validPath := filepath.Join(gitlabDir, "ci-verify.yml")
+	if err := os.WriteFile(validPath, []byte("shellformat:\n  binary_next_line: true\n"), 0o644); err != nil {
+		t.Fatalf("failed to write test config: %v", err)
+	}
+
+	emptyDir := t.TempDir()
+
+	invalidDir := t.TempDir()
+	invalidGitlabDir := filepath.Join(invalidDir, ".gitlab")
+	if err := os.Mkdir(invalidGitlabDir, 0o755); err != nil {
+		t.Fatalf("failed to create test directory: %v", err)
+	}
+
+	invalidPath := filepath.Join(invalidGitlabDir, "ci-verify.yml")
+	if err := os.WriteFile(invalidPath, []byte("shellformat: [unclosed\n"), 0o644); err != nil {
+		t.Fatalf("failed to write test config: %v", err)
+	}
+
+	testCases := []struct {
+		name        string
+		projectRoot string
+		wantErr     bool
+	}{
+		{
+			name:        "Config file is loaded and attached",
+			projectRoot: tmpDir,
+		},
+		{
+			name:        "Missing config file is not an error",
+			projectRoot: emptyDir,
+		},
+		{
+			name:        "Invalid config file fails",
+			projectRoot: invalidDir,
+			wantErr:     true,
+		},
+	}
+
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			conf := NewConfiguration()
+			err := conf.LoadConfigFile(tt.projectRoot)
+			if (err != nil) != tt.wantErr {
+				t.Errorf("LoadConfigFile() error = %v, wantErr %v", err, tt.wantErr)
+			}
+
+			if tt.wantErr {
+				return
+			}
+
+			if conf.ConfigFile == nil {
+				t.Fatal("got nil config file, want non nil")
+			}
+		})
+	}
+
+	conf := NewConfiguration()
+	if err := conf.LoadConfigFile(tmpDir); err != nil {
+		t.Fatalf("failed to load test config: %v", err)
+	}
+
+	if conf.ConfigFile.Shellformat == nil || conf.ConfigFile.Shellformat.BinaryNextLine == nil {
+		t.Fatalf("got shellformat config %+v, want binary_next_line set", conf.ConfigFile.Shellformat)
+	}
+
+	if !*conf.ConfigFile.Shellformat.BinaryNextLine {
+		t.Fatal("got binary_next_line false, want true")
 	}
 }
 

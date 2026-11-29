@@ -4,9 +4,11 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 
 	flag "github.com/spf13/pflag"
 	"github.com/timo-reymann/gitlab-ci-verify/v2/internal/buildinfo"
+	"github.com/timo-reymann/gitlab-ci-verify/v2/internal/config"
 	"github.com/timo-reymann/gitlab-ci-verify/v2/internal/logging"
 )
 
@@ -34,6 +36,8 @@ type Configuration struct {
 	LintRef            string
 	LintDryRun         bool
 	IncludedOPABundles []string
+	// ConfigFile holds the parsed config file, nil if none was loaded yet
+	ConfigFile *config.Config
 }
 
 func (conf *Configuration) addBoolFlag(field *bool, long, short string, val bool, usage string) {
@@ -116,6 +120,21 @@ func (conf *Configuration) Parse(notice string) error {
 		return ErrAbort
 	}
 
+	return nil
+}
+
+// LoadConfigFile reads the config file from the project root and attaches it to the configuration.
+// A missing config file is not an error, the configuration then stays empty.
+func (conf *Configuration) LoadConfigFile(projectRoot string) error {
+	path := filepath.Join(projectRoot, config.DefaultPath)
+	logging.Verbose("load config file", path)
+
+	confFile, err := config.Load(path)
+	if err != nil {
+		return err
+	}
+
+	conf.ConfigFile = confFile
 	return nil
 }
 

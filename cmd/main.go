@@ -48,6 +48,9 @@ func Execute(noticeInfo string) {
 	projectRoot, err := os.Getwd()
 	handleErr(err)
 
+	logging.Verbose("load config file")
+	handleErr(c.LoadConfigFile(projectRoot))
+
 	gcv := verifier.NewGitlabCIVerifier(c, projectRoot)
 	gcv.SetupRego()
 
