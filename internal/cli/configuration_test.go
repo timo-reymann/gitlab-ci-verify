@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/spf13/pflag"
+	"github.com/timo-reymann/gitlab-ci-verify/v2/internal/config"
 )
 
 func TestGitlabBaseUrlOverwrite(t *testing.T) {
@@ -79,7 +80,7 @@ func TestLoadConfigFile(t *testing.T) {
 	}
 
 	validPath := filepath.Join(gitlabDir, "ci-verify.yml")
-	if err := os.WriteFile(validPath, []byte("shellformat:\n  binary_next_line: true\n"), 0o644); err != nil {
+	if err := os.WriteFile(validPath, []byte("shellformat:\n  binary_next_line: true\nchecks:\n  severity: warning\n"), 0o644); err != nil {
 		t.Fatalf("failed to write test config: %v", err)
 	}
 
@@ -146,6 +147,98 @@ func TestLoadConfigFile(t *testing.T) {
 	if !*conf.ConfigFile.Shellformat.BinaryNextLine {
 		t.Fatal("got binary_next_line false, want true")
 	}
+
+	if conf.FailSeverity != "warning" {
+		t.Fatalf("got fail severity %q, want warning from config file", conf.FailSeverity)
+	}
+}
+
+func TestApplyConfigFileDefaults(t *testing.T) {
+	fullConfig := func() *config.Config {
+		return &config.Config{
+			Shfmt:      &config.ShfmtConfig{Enabled: new(true)},
+			Shellcheck: &config.ShellcheckConfig{Flags: new("-s sh"), MergedYaml: new(true)},
+			Checks:     &config.ChecksConfig{Severity: new("warning"), Exclude: []string{"SC-2086"}},
+			Opa:        &config.OpaConfig{Bundles: []string{"https://gitlab.example.com/policies/bundle.tar.gz"}},
+		}
+	}
+
+	t.Run("Config values apply when the flags are not set", func(t *testing.T) {
+		conf := NewConfiguration()
+		conf.ConfigFile = fullConfig()
+
+		conf.applyConfigFileDefaults()
+
+		if !conf.Shfmt {
+			t.Fatal("got shfmt false, want true from config")
+		}
+
+		if conf.ShellcheckFlags != "-s sh" {
+			t.Fatalf("got shellcheck flags %q, want -s sh from config", conf.ShellcheckFlags)
+		}
+
+		if !conf.ShellcheckMerged {
+			t.Fatal("got shellcheck merged false, want true from config")
+		}
+
+		if conf.FailSeverity != "warning" {
+			t.Fatalf("got fail severity %q, want warning from config", conf.FailSeverity)
+		}
+
+		if len(conf.ExcludedChecks) != 1 || conf.ExcludedChecks[0] != "SC-2086" {
+			t.Fatalf("got excluded checks %v, want [SC-2086] from config", conf.ExcludedChecks)
+		}
+
+		if len(conf.IncludedOPABundles) != 1 || conf.IncludedOPABundles[0] != "https://gitlab.example.com/policies/bundle.tar.gz" {
+			t.Fatalf("got opa bundles %v, want one bundle from config", conf.IncludedOPABundles)
+		}
+	})
+
+	t.Run("Command line values win over the config file", func(t *testing.T) {
+		conf := NewConfiguration()
+		conf.Shfmt = true
+		conf.ShellcheckFlags = "-o all"
+		conf.ShellcheckMerged = true
+		conf.FailSeverity = "error"
+		conf.ExcludedChecks = []string{"GL-101"}
+		conf.IncludedOPABundles = []string{"https://cli.example.com/bundle.tar.gz"}
+		conf.changedFlags = map[string]bool{
+			"shfmt":                  true,
+			"shellcheck-flags":       true,
+			"shellcheck-merged-yaml": true,
+			"severity":               true,
+			"exclude":                true,
+			"include-opa-bundle":     true,
+		}
+		conf.ConfigFile = fullConfig()
+
+		conf.applyConfigFileDefaults()
+
+		if conf.ShellcheckFlags != "-o all" {
+			t.Fatalf("got shellcheck flags %q, want -o all from command line", conf.ShellcheckFlags)
+		}
+
+		if conf.FailSeverity != "error" {
+			t.Fatalf("got fail severity %q, want error from command line", conf.FailSeverity)
+		}
+
+		if len(conf.ExcludedChecks) != 1 || conf.ExcludedChecks[0] != "GL-101" {
+			t.Fatalf("got excluded checks %v, want [GL-101] from command line", conf.ExcludedChecks)
+		}
+
+		if len(conf.IncludedOPABundles) != 1 || conf.IncludedOPABundles[0] != "https://cli.example.com/bundle.tar.gz" {
+			t.Fatalf("got opa bundles %v, want one bundle from command line", conf.IncludedOPABundles)
+		}
+	})
+
+	t.Run("Nil config file changes nothing", func(t *testing.T) {
+		conf := NewConfiguration()
+		conf.applyConfigFileDefaults()
+
+		if conf.Shfmt || conf.ShellcheckMerged || conf.ShellcheckFlags != "" || conf.FailSeverity != "" {
+			t.Fatalf("got changed configuration %+v, want unchanged zero values", *conf)
+		}
+	})
 }
 
 func TestParse(t *testing.T) {

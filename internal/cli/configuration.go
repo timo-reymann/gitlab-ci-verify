@@ -39,6 +39,8 @@ type Configuration struct {
 	IncludedOPABundles []string
 	// ConfigFile holds the parsed config file, nil if none was loaded yet
 	ConfigFile *config.Config
+	// changedFlags holds the long names of all flags set on the command line
+	changedFlags map[string]bool
 }
 
 func (conf *Configuration) addBoolFlag(field *bool, long, short string, val bool, usage string) {
@@ -65,7 +67,7 @@ func (conf *Configuration) defineFlags() {
 	conf.addBoolFlag(&conf.Verbose, "verbose", "", false, "Enable verbose output")
 	conf.addStringFlag(&conf.ShellcheckFlags, "shellcheck-flags", "", "", "Pass custom flags to shellcheck")
 	conf.addBoolFlag(&conf.ShellcheckMerged, "shellcheck-merged-yaml", "", false, "Also run shellcheck on scripts that only exist in the merged YAML returned by the CI Lint API, e.g. from CI/CD components or with interpolated inputs. These findings have no exact location, they are reported for the entry file and job. Requires the CI Lint API.")
-	conf.addBoolFlag(&conf.Shfmt, "shfmt", "", false, "Enable the formatting check for shell scripts with shfmt (finding FMT-1). Formatting options can be configured in the .gitlab/ci-verify.yml config file under the shellformat section")
+	conf.addBoolFlag(&conf.Shfmt, "shfmt", "", false, "Enable the formatting check for shell scripts with shfmt (finding FMT-1). The check can also be enabled with shfmt.enabled in the .gitlab/ci-verify.yml config file, formatting options live under the shellformat section")
 	conf.addStringFlag(&conf.OutputFormat, "format", "f", "text", "Format for the output, valid options are json, table, text and gitlab. If GITLAB_CI_VERIFY_OUTPUT_FORMAT this parameter is ignored")
 	conf.addStringFlag(&conf.OutputFile, "output", "o", "", "Write the report to a file instead of stdout")
 	conf.addStringFlag(&conf.FailSeverity, "severity", "S", "style", "Set the severity level on which to consider findings as errors and exiting with non zero exit code.")
@@ -109,6 +111,7 @@ func (conf *Configuration) Parse(notice string) error {
 	isVersion := flag.Bool("version", false, "Show version info")
 	isLicnese := flag.Bool("license", false, "Show license info")
 	flag.Parse()
+	conf.recordChangedFlags()
 	conf.configureLogLevel()
 
 	if *isHelp {
@@ -125,8 +128,17 @@ func (conf *Configuration) Parse(notice string) error {
 	return nil
 }
 
+// recordChangedFlags stores the long names of all flags set on the command line
+func (conf *Configuration) recordChangedFlags() {
+	conf.changedFlags = make(map[string]bool)
+	flag.Visit(func(f *flag.Flag) {
+		conf.changedFlags[f.Name] = true
+	})
+}
+
 // LoadConfigFile reads the config file from the project root and attaches it to the configuration.
 // A missing config file is not an error, the configuration then stays empty.
+// Values from the config file apply only when the matching flag was not set on the command line.
 func (conf *Configuration) LoadConfigFile(projectRoot string) error {
 	path := filepath.Join(projectRoot, config.DefaultPath)
 	logging.Verbose("load config file", path)
@@ -137,7 +149,45 @@ func (conf *Configuration) LoadConfigFile(projectRoot string) error {
 	}
 
 	conf.ConfigFile = confFile
+	conf.applyConfigFileDefaults()
 	return nil
+}
+
+// applyConfigFileDefaults fills the configuration from the loaded config file.
+// A value applies only when the matching flag was not set on the command line.
+func (conf *Configuration) applyConfigFileDefaults() {
+	c := conf.ConfigFile
+	if c == nil {
+		return
+	}
+
+	if c.Shfmt != nil && c.Shfmt.Enabled != nil && !conf.changedFlags["shfmt"] {
+		conf.Shfmt = *c.Shfmt.Enabled
+	}
+
+	if c.Shellcheck != nil {
+		if c.Shellcheck.Flags != nil && !conf.changedFlags["shellcheck-flags"] {
+			conf.ShellcheckFlags = *c.Shellcheck.Flags
+		}
+
+		if c.Shellcheck.MergedYaml != nil && !conf.changedFlags["shellcheck-merged-yaml"] {
+			conf.ShellcheckMerged = *c.Shellcheck.MergedYaml
+		}
+	}
+
+	if c.Checks != nil {
+		if c.Checks.Severity != nil && !conf.changedFlags["severity"] {
+			conf.FailSeverity = *c.Checks.Severity
+		}
+
+		if len(c.Checks.Exclude) > 0 && !conf.changedFlags["exclude"] {
+			conf.ExcludedChecks = c.Checks.Exclude
+		}
+	}
+
+	if c.Opa != nil && len(c.Opa.Bundles) > 0 && !conf.changedFlags["include-opa-bundle"] {
+		conf.IncludedOPABundles = c.Opa.Bundles
+	}
 }
 
 func (conf *Configuration) IsCIEnv() bool {

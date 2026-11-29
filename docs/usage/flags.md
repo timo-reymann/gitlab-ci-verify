@@ -8,6 +8,8 @@ You can get a full list by running
 gitlab-ci-verify --help
 ```
 
+Some flags have a counterpart in the [config file](Config-file.md). The flag wins when it is set.
+
 ## Validating a feature branch (`--lint-ref`)
 
 By default the CI Lint API resolves `include` entries, such as CI/CD components, against the default branch
@@ -56,6 +58,8 @@ Pass `--shellcheck-merged-yaml` to also analyze the `merged_yaml` returned by th
 gitlab-ci-verify --shellcheck-merged-yaml
 ```
 
+The flag can also be set with `shellcheck.merged_yaml` in the [config file](Config-file.md).
+
 Scripts that are identical to a local script, and lines that are unchanged compared to the local job, are skipped,
 so findings are not reported twice.
 
@@ -82,6 +86,8 @@ The check is off by default, so existing pipelines do not get new findings until
 ```bash
 gitlab-ci-verify --shfmt --exclude FMT-1
 ```
+
+The flag can also be set with `shfmt.enabled` in the [config file](Config-file.md).
 
 Formatting style options live in the `shellformat` section of the [config file](Config-file.md).
 Scripts with `$[[ inputs.* ]]` interpolations are not checked, because GitLab resolves those before the script runs.
