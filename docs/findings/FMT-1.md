@@ -7,10 +7,10 @@ Script is not formatted correctly
 The script does not match the output of [shfmt](https://github.com/mvdan/sh/blob/master/cmd/shfmt/shfmt.1.snd).
 gitlab-ci-verify formats the script in memory and reports every hunk that differs from your script.
 
-The finding message shows both versions of the affected lines:
+The finding message shows both versions of the affected lines, quoted with escapes:
 
 ```
-[build:script:1] script is not formatted correctly, expected 'echo    hi' -> 'echo hi'
+[build:script:1] script is not formatted correctly, expected "echo    hi\n" -> "echo hi\n"
 ```
 
 The check only runs with the [`--shfmt`](../usage/flags.md#formatting-check-shfmt) flag.

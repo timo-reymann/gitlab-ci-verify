@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"maps"
 	"slices"
-	"strings"
 
 	ci_yaml2 "github.com/timo-reymann/gitlab-ci-verify/v2/internal/gitlab/ci-yaml"
 	"github.com/timo-reymann/gitlab-ci-verify/v2/internal/logging"
@@ -75,14 +74,11 @@ func (s ShfmtFormatCheck) createFinding(i *CheckInput, lines []ci_yaml2.ScriptPa
 		return CheckFinding{}, false
 	}
 
-	oldText := strings.TrimRight(diff.OldText, "\n")
-	newText := strings.TrimRight(diff.Text, "\n")
-
 	return CheckFinding{
 		Severity: SeverityStyle,
 		Code:     ShfmtFormatFindingCode,
 		Line:     loc.Line + 1,
-		Message:  fmt.Sprintf("[%s:%s:%d] script is not formatted correctly, expected '%s' -> '%s'", jobName, key, diff.Line, oldText, newText),
+		Message:  fmt.Sprintf("[%s:%s:%d] script is not formatted correctly, expected %q -> %q", jobName, key, diff.Line, diff.OldText, diff.Text),
 		Link:     fmt.Sprintf("https://gitlab-ci-verify.timo-reymann.de/findings/%s.html", ShfmtFormatFindingCode),
 		File:     loc.File,
 	}, true
