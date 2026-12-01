@@ -184,9 +184,10 @@ func TestCreateVirtualCiYamlFile_IncludesWithMultipleDocuments(t *testing.T) {
 	writeFile("component.yml", "spec:\n  inputs:\n    stage:\n---\ncomponent-job:\n  stage: $[[ inputs.stage ]]\n  script: echo\n")
 	writeFile("plain.yml", "---\nplain-job:\n  script: echo\n")
 
-	entryFilePath := filepath.Join(projectRoot, ".gitlab-ci.yml")
+	// the entry file path is relative to the project root, like the verifier passes it
+	entryFilePath := ".gitlab-ci.yml"
 	entryContent := "include:\n  - local: component.yml\n    inputs:\n      stage: test\n  - local: plain.yml\n\nentry-job:\n  script: echo\n"
-	writeFile(".gitlab-ci.yml", entryContent)
+	writeFile(entryFilePath, entryContent)
 
 	entryFile, err := NewCiYamlFile([]byte(entryContent))
 	if err != nil {
