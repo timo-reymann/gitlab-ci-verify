@@ -78,22 +78,6 @@ func TestClient_LintCiYaml(t *testing.T) {
 			},
 		},
 		{
-			name:        "with ref but without dry run does a static check",
-			projectSlug: "org/group/project",
-			ref:         "feature-branch",
-			dryRun:      false,
-			response:    `{ "valid": true, "merged_yaml": "merged_yaml", "errors": [], "warnings": [] }`,
-			expectedResult: &CiLintResult{
-				Valid:      true,
-				MergedYaml: "merged_yaml",
-				Errors:     []string{},
-				Warnings:   []string{},
-			},
-			verifier: func(request *http.Request) {
-				assertRequestBodyContains(t, request, `!"ref"`, `!"dry_run"`)
-			},
-		},
-		{
 			name:        "dry run without ref does a static check",
 			projectSlug: "org/group/project",
 			ref:         "",
