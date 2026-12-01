@@ -32,9 +32,12 @@ type ValidationResultInput struct {
 	BaseUrlOverwrite string
 	CiYaml           []byte
 	// LintRef is an optional branch or tag the CI YAML is validated against.
-	// When set, the lint API validates as a dry run in the context of the ref instead of the default branch
+	// When set (and LintDryRun is true), the lint API validates in the context of the ref instead of the default branch
 	LintRef string
-	Timeout time.Duration
+	// LintDryRun controls whether the lint API runs a pipeline simulation (dry run) when LintRef is set.
+	// A dry run only simulates push pipelines, so e.g. merge request pipelines have no visible jobs.
+	LintDryRun bool
+	Timeout    time.Duration
 }
 
 // GetFirstValidationResult starts a parallel request to all remotes and tries to use the API to lint the CI file
@@ -54,7 +57,7 @@ func GetFirstValidationResult(vri *ValidationResultInput) (*VerificationResultWi
 
 			var occurredErrs []error
 			gl := api2.NewClientWithMultiTokenSources(baseUrl, vri.Token)
-			lintRes, err := gl.LintCiYaml(ctx, r.RepoSlug, vri.CiYaml, vri.LintRef)
+			lintRes, err := gl.LintCiYaml(ctx, r.RepoSlug, vri.CiYaml, vri.LintRef, vri.LintDryRun)
 			if err != nil {
 				occurredErrs = append(occurredErrs, err)
 				logging.Warn("lint request failed for remote", remoteInfo.Hostname, ":", err.Error())

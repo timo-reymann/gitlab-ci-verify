@@ -32,6 +32,7 @@ type Configuration struct {
 	NoLintAPICallInCi  bool
 	NoLintAPICall      bool
 	LintRef            string
+	LintDryRun         bool
 	IncludedOPABundles []string
 }
 
@@ -65,7 +66,8 @@ func (conf *Configuration) defineFlags() {
 	conf.addStringsFlag(&conf.ExcludedChecks, "exclude", "E", []string{}, "Exclude the given check codes")
 	conf.addBoolFlag(&conf.NoLintAPICall, "no-lint-api", "", false, "Add this flag to skip validating against Pipeline Check API. Please note that checks relying on the merged YAML will also not be executed in that case.")
 	conf.addBoolFlag(&conf.NoLintAPICallInCi, "no-lint-api-in-ci", "", false, "Add this flag to avoid validating against Pipeline Check API inside a CI pipeline, as its assumed that running in CI is proof enough the syntax is valid. Please note that checks relying on the merged YAML will also not be executed in that case.")
-	conf.addStringFlag(&conf.LintRef, "lint-ref", "", "", "Branch or tag the CI YAML is validated against. When set, the CI Lint API validates as a dry run in the context of the ref, so includes and variables like $CI_COMMIT_SHA resolve for the given ref instead of the default branch. Useful to verify feature branches, e.g. --lint-ref \"$CI_COMMIT_REF_NAME\"")
+	conf.addStringFlag(&conf.LintRef, "lint-ref", "", "", "Branch or tag the CI YAML is validated against. When set, the CI Lint API validates in the context of the ref (as a dry run, see --lint-dry-run), so includes and variables like $CI_COMMIT_SHA resolve for the given ref instead of the default branch. Useful to verify feature branches, e.g. --lint-ref \"$CI_COMMIT_REF_NAME\"")
+	conf.addBoolFlag(&conf.LintDryRun, "lint-dry-run", "", true, "Whether the CI Lint API runs a pipeline simulation (dry run) when --lint-ref is set. The GitLab API only honors the ref in a dry run, so with --lint-dry-run=false the ref is ignored and a static check is done. A dry run only simulates push pipelines, so e.g. merge request pipelines can fail with \"no visible jobs\". Has no effect without --lint-ref.")
 	conf.addStringsFlag(&conf.IncludedOPABundles, "include-opa-bundle", "I", []string{}, "Include remote OPA bundles for checks")
 }
 

@@ -192,6 +192,7 @@ func (gcv *GitlabCIVerifier) checkAgainstLintAPI(virtual *ci_yaml.VirtualCiYamlF
 		BaseUrlOverwrite: gcv.configuration.GitlabBaseUrlOverwrite(),
 		CiYaml:           virtual.LintYaml,
 		LintRef:          gcv.configuration.LintRef,
+		LintDryRun:       gcv.configuration.LintDryRun,
 		Timeout:          3 * time.Second,
 	})
 	if err != nil {

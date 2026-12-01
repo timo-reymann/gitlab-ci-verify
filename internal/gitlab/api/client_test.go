@@ -114,7 +114,7 @@ func TestClient_LintCiYaml(t *testing.T) {
 			defer server.Close()
 
 			client := NewClient(server.URL, "token")
-			result, err := client.LintCiYaml(context.TODO(), tc.projectSlug, []byte(""), tc.ref)
+			result, err := client.LintCiYaml(context.TODO(), tc.projectSlug, []byte(""), tc.ref, true)
 			if err != nil {
 				t.Fatal(err)
 			}
