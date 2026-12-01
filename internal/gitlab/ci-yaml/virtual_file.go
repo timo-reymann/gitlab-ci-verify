@@ -111,7 +111,7 @@ func CreateVirtualCiYamlFile(projectRoot string, entryFilePath string, entryFile
 		return nil, err
 	}
 
-	if err := finalizeCombinedYaml(virtualFile, uniqueLocalIncludes, combined); err != nil {
+	if err := finalizeCombinedYaml(virtualFile, combined, len(uniqueLocalIncludes) > 0); err != nil {
 		return nil, err
 	}
 
@@ -238,13 +238,19 @@ func addIncludeParts(virtualFile *VirtualCiYamlFile, includePaths []string, adde
 }
 
 // finalizeCombinedYaml adds the include block and creates the combined YAML file
-func finalizeCombinedYaml(virtualFile *VirtualCiYamlFile, uniqueLocalIncludes []includes2.Include, combined *combinedBuffers) error {
-	combined.writeBoth([]byte("\n# Auto generated include block\n"))
-	includeBlockYaml, err := joinIncludes(uniqueLocalIncludes)
-	if err != nil {
-		return err
+func finalizeCombinedYaml(virtualFile *VirtualCiYamlFile, combined *combinedBuffers, hasLocalIncludes bool) error {
+	// Without local includes, the entry file already contains the complete include configuration.
+	// Appending an empty include block would replace non-local includes in the lint API.
+	if hasLocalIncludes {
+		// Preserve all entry includes, including non-local includes and repeated local includes
+		// with different inputs or rules. Deduplication is only needed for local file analysis.
+		includeBlockYaml, err := joinIncludes(virtualFile.EntryFile.Includes)
+		if err != nil {
+			return err
+		}
+		combined.writeBoth([]byte("\n# Auto generated include block\n"))
+		combined.writeBoth(includeBlockYaml)
 	}
-	combined.writeBoth(includeBlockYaml)
 
 	combinedCiYaml, err := NewCiYamlFile(combined.local.Bytes())
 	if err != nil {
@@ -277,9 +283,9 @@ func createPart(includePath string, line int) (*VirtualCiYamlFilePart, error) {
 	return part, nil
 }
 
-func joinIncludes(uniqueLocalIncludes []includes2.Include) ([]byte, error) {
-	includeNodes := make([]*yaml.Node, len(uniqueLocalIncludes))
-	for idx, i := range uniqueLocalIncludes {
+func joinIncludes(entryIncludes []includes2.Include) ([]byte, error) {
+	includeNodes := make([]*yaml.Node, len(entryIncludes))
+	for idx, i := range entryIncludes {
 		includeNodes[idx] = i.Node()
 	}
 	includeBlockYaml, err := yaml.Marshal(map[string][]*yaml.Node{
