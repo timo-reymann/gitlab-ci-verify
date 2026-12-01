@@ -355,3 +355,72 @@ func TestGetIgnoredCodes(t *testing.T) {
 		})
 	}
 }
+
+func TestCreateVirtualCiYamlFile_NoLocalIncludes(t *testing.T) {
+	tests := map[string]string{
+		"no includes": "job:\n  script: echo hello\n",
+		"component":   "include:\n  - component: example.com/project/ci@main\n    inputs:\n      namespace: test\n",
+		"project":     "include:\n  - project: group/project\n    file: /ci.yml\n",
+		"remote":      "include:\n  - remote: https://example.com/ci.yml\n",
+		"template":    "include:\n  - template: Jobs/Build.gitlab-ci.yml\n",
+	}
+	for name, content := range tests {
+		t.Run(name, func(t *testing.T) {
+			entry, err := NewCiYamlFile([]byte(content))
+			if err != nil {
+				t.Fatal(err)
+			}
+			virtual, err := CreateVirtualCiYamlFile(t.TempDir(), ".gitlab-ci.yml", entry)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, actual := range []string{string(virtual.LintYaml), string(virtual.Combined.FileContent)} {
+				if strings.TrimSpace(actual) != strings.TrimSpace(content) {
+					t.Fatalf("unexpected virtual YAML:\n%s", actual)
+				}
+			}
+		})
+	}
+}
+
+func TestCreateVirtualCiYamlFile_MixedIncludes(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(root+"/local.yml", []byte("job:\n  script: echo hello\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	entry, err := NewCiYamlFile([]byte(`include:
+  - component: example.com/project/ci@main
+    inputs:
+      namespace: test
+  - local: local.yml
+    inputs:
+      name: first
+  - local: local.yml
+    inputs:
+      name: second
+  - template: Jobs/Build.gitlab-ci.yml
+`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	virtual, err := CreateVirtualCiYamlFile(root, ".gitlab-ci.yml", entry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, actual := range []string{string(virtual.LintYaml), string(virtual.Combined.FileContent)} {
+		_, generated, ok := strings.Cut(actual, "# Auto generated include block\n")
+		if !ok {
+			t.Fatalf("missing generated include block:\n%s", actual)
+		}
+		var want, got map[string]any
+		if err := yaml.Unmarshal(entry.FileContent, &want); err != nil {
+			t.Fatal(err)
+		}
+		if err := yaml.Unmarshal([]byte(generated), &got); err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(got["include"], want["include"]) {
+			t.Fatalf("generated includes = %#v, want %#v", got["include"], want["include"])
+		}
+	}
+}
