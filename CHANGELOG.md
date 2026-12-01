@@ -1,3 +1,10 @@
+## [2.14.1](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.0...v2.14.1) (2026-12-01)
+
+### Bug Fixes
+
+* preserve non-local includes in virtual CI YAML ([642187c](https://github.com/timo-reymann/gitlab-ci-verify/commit/642187cb6d6dff60eaacf129a032fe883a6207e9))
+* preserve YAML aliases in generated include block ([36807de](https://github.com/timo-reymann/gitlab-ci-verify/commit/36807de6ca3aaf0019ae781809c843206d2f344f))
+
 ## [2.14.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.13.0...v2.14.0) (2026-12-01)
 
 ### Features
