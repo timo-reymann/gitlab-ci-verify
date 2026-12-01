@@ -1,3 +1,16 @@
+## [2.13.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.12.0...v2.13.0) (2026-12-01)
+
+### Features
+
+* analyze CI YAML with spec header and add --shellcheck-merged-yaml ([50d6ef1](https://github.com/timo-reymann/gitlab-ci-verify/commit/50d6ef104d528fb06e724474aaebd3bb77991756)), closes [#268](https://github.com/timo-reymann/gitlab-ci-verify/issues/268)
+* **lint:** Expose the lint dry-run as a separate flag ([ed7f6d3](https://github.com/timo-reymann/gitlab-ci-verify/commit/ed7f6d366615086313f14074f2966054cff5207f))
+
+### Bug Fixes
+
+* address review feedback for spec header support ([ac530ec](https://github.com/timo-reymann/gitlab-ci-verify/commit/ac530ec6ba2c5d5d10fa6b70ac9236876ed5ff67))
+* **ci-yaml:** Pass the entry file path relative to the project root in the multi-document include test ([9e8344e](https://github.com/timo-reymann/gitlab-ci-verify/commit/9e8344efbd86ea3df6cf8ce34d81c5cbf94bfd06))
+* **deps:** update module github.com/bmatcuk/doublestar/v4 to v4.10.7 ([1f91d44](https://github.com/timo-reymann/gitlab-ci-verify/commit/1f91d4425f6eff482257724ba045d5735c01fcab))
+
 ## [2.12.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.11.15...v2.12.0) (2026-11-23)
 
 ### Features
