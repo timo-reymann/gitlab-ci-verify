@@ -1,3 +1,22 @@
+## [2.14.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.13.0...v2.14.0) (2026-12-01)
+
+### Features
+
+* **checks:** Report FMT-1 findings for scripts that shfmt would reformat ([81da975](https://github.com/timo-reymann/gitlab-ci-verify/commit/81da97582d683ed841e4f0ea2b1a9cd28d1f9761))
+* **cli:** Add opt-in --shfmt flag for the formatting check ([017300e](https://github.com/timo-reymann/gitlab-ci-verify/commit/017300eebf3c77796562c34818b16ccd770853a8))
+* **cli:** Load .gitlab/ci-verify.yml during startup ([aaae529](https://github.com/timo-reymann/gitlab-ci-verify/commit/aaae52934e2a69a12ec88027719c3bcbe781ba2e))
+* **config:** Add .gitlab/ci-verify.yml config file support with shellformat section ([d8efaed](https://github.com/timo-reymann/gitlab-ci-verify/commit/d8efaede7eeb91a639fdb6611f7186e4e34e98d3))
+* **config:** Support check flags as defaults in the config file ([2659ef7](https://github.com/timo-reymann/gitlab-ci-verify/commit/2659ef74f9a30f5ab414faedd572c515578451b7))
+* **shfmt:** Add formatting for shell scripts ([318b7ac](https://github.com/timo-reymann/gitlab-ci-verify/commit/318b7acc87fc42ede21aacc3ea04f72cd4262251))
+* **shfmt:** Add line diff between script and formatted output ([1da42fa](https://github.com/timo-reymann/gitlab-ci-verify/commit/1da42faa470dbbef0607b9748b6d9d627b9f8de8))
+* **shfmt:** Default to POSIX shell ([5813daa](https://github.com/timo-reymann/gitlab-ci-verify/commit/5813daa668cb392bc5ccc75f399813a4809e7be1))
+
+### Bug Fixes
+
+* **checks:** Quote FMT-1 finding payloads so newline differences stay visible ([8b44db7](https://github.com/timo-reymann/gitlab-ci-verify/commit/8b44db7e1131189c65fc72d008ca0491495443bc))
+* **ci-yaml:** Drop phantom trailing blank line from block scalar scripts ([c55f062](https://github.com/timo-reymann/gitlab-ci-verify/commit/c55f062a5c886122967f67a057ed03d2232c1d1d))
+* **local-include:** Fix absolute path handling ([3e37eb3](https://github.com/timo-reymann/gitlab-ci-verify/commit/3e37eb387f4e4ae8d0ca6d91ad68a669778d6ca6))
+
 ## [2.13.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.12.0...v2.13.0) (2026-12-01)
 
 ### Features
