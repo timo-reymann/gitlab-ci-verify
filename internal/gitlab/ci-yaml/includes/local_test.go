@@ -201,9 +201,21 @@ func TestLocalInclude_ResolvePath(t *testing.T) {
 			expected: "/project/root/component.yml",
 		},
 		{
-			name:     "relative include with absolute source file resolves from the source file directory",
+			name:     "relative include with absolute source file resolves from the project root",
 			path:     "component.yml",
 			srcFile:  "/project/root/.gitlab-ci.yml",
+			expected: "/project/root/component.yml",
+		},
+		{
+			name:     "relative include from nested relative source file",
+			path:     "component.yml",
+			srcFile:  "templates/ci.test.yml",
+			expected: "/project/root/component.yml",
+		},
+		{
+			name:     "relative include from nested absolute source file",
+			path:     "component.yml",
+			srcFile:  "/project/root/templates/ci.test.yml",
 			expected: "/project/root/component.yml",
 		},
 		{
