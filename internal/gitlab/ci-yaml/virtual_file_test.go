@@ -424,3 +424,53 @@ func TestCreateVirtualCiYamlFile_MixedIncludes(t *testing.T) {
 		}
 	}
 }
+
+func TestCreateVirtualCiYamlFile_IncludeAliases(t *testing.T) {
+	root := t.TempDir()
+	if err := os.WriteFile(root+"/local.yml", []byte("job:\n  script: echo hello\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	tests := map[string]string{
+		"alias within include": `include:
+  - &a {remote: https://example.com/a.yml}
+  - {remote: https://example.com/b.yml}
+  - *a
+  - {local: local.yml}
+`,
+		"alias outside include": `.remote: &a {remote: https://example.com/a.yml}
+include:
+  - *a
+  - {remote: https://example.com/b.yml}
+  - *a
+  - {local: local.yml}
+`,
+	}
+	for name, content := range tests {
+		t.Run(name, func(t *testing.T) {
+			entry, err := NewCiYamlFile([]byte(content))
+			if err != nil {
+				t.Fatal(err)
+			}
+			virtual, err := CreateVirtualCiYamlFile(root, ".gitlab-ci.yml", entry)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, actual := range [][]byte{virtual.LintYaml, virtual.Combined.FileContent} {
+				_, generated, ok := strings.Cut(string(actual), "# Auto generated include block\n")
+				if !ok || !strings.Contains(generated, "*a") {
+					t.Fatalf("generated include block lost alias:\n%s", actual)
+				}
+				// Parse the full document so aliases can resolve anchors outside the include block.
+				parsed, err := NewCiYamlFile(actual)
+				if err != nil {
+					t.Fatal(err)
+				}
+				want := entry.ParsedYamlMap["include"]
+				got := parsed.ParsedYamlMap["include"]
+				if !reflect.DeepEqual(got, want) {
+					t.Fatalf("generated includes = %#v, want %#v", got, want)
+				}
+			}
+		})
+	}
+}

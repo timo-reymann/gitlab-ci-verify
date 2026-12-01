@@ -242,9 +242,9 @@ func finalizeCombinedYaml(virtualFile *VirtualCiYamlFile, combined *combinedBuff
 	// Without local includes, the entry file already contains the complete include configuration.
 	// Appending an empty include block would replace non-local includes in the lint API.
 	if hasLocalIncludes {
-		// Preserve all entry includes, including non-local includes and repeated local includes
-		// with different inputs or rules. Deduplication is only needed for local file analysis.
-		includeBlockYaml, err := joinIncludes(virtualFile.EntryFile.Includes)
+		// Preserve the original include node, including aliases and repeated entries.
+		// Parsed includes are only used for local file analysis.
+		includeBlockYaml, err := marshalEntryIncludes(virtualFile.EntryFile.ParsedYamlDoc)
 		if err != nil {
 			return err
 		}
@@ -283,16 +283,22 @@ func createPart(includePath string, line int) (*VirtualCiYamlFilePart, error) {
 	return part, nil
 }
 
-func joinIncludes(entryIncludes []includes2.Include) ([]byte, error) {
-	includeNodes := make([]*yaml.Node, len(entryIncludes))
-	for idx, i := range entryIncludes {
-		includeNodes[idx] = i.Node()
+// marshalEntryIncludes copies the original include mapping entry without interpreting its values.
+func marshalEntryIncludes(doc *yaml.Node) ([]byte, error) {
+	if len(doc.Content) == 0 || doc.Content[0].Kind != yaml.MappingNode {
+		return nil, nil
 	}
-	includeBlockYaml, err := yaml.Marshal(map[string][]*yaml.Node{
-		"include": includeNodes,
-	})
-	if err != nil {
-		return nil, err
+
+	root := doc.Content[0]
+	// Use the last include key, consistent with the duplicate-key handling of the virtual YAML.
+	for i := len(root.Content) - 2; i >= 0; i -= 2 {
+		if root.Content[i].Value == "include" {
+			return yaml.Marshal(&yaml.Node{
+				Kind:    yaml.MappingNode,
+				Tag:     "!!map",
+				Content: root.Content[i : i+2],
+			})
+		}
 	}
-	return includeBlockYaml, err
+	return nil, nil
 }
