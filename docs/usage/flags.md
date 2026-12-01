@@ -22,6 +22,24 @@ In this mode the CI Lint API runs a pipeline simulation (dry run) instead of the
 gitlab-ci-verify --lint-ref "$CI_COMMIT_REF_NAME"
 ```
 
+### Dry run (`--lint-dry-run`)
+
+By default `--lint-ref` makes the CI Lint API run a pipeline simulation (dry run), because GitLab only honors the
+ref in that mode. A dry run only simulates push pipelines, so configurations that only produce jobs for other
+pipeline sources, for example merge request pipelines, can fail with a "no visible jobs" error.
+
+Pass `--lint-dry-run=false` to do the static check instead:
+
+```bash
+gitlab-ci-verify --lint-ref "$CI_COMMIT_REF_NAME" --lint-dry-run=false
+```
+
+!!! note
+    The GitLab CI Lint API only uses the ref for a dry run. With `--lint-dry-run=false` the ref is not sent,
+    so includes are resolved against the default branch of the project again.
+
+`--lint-dry-run` has no effect without `--lint-ref`.
+
 ## ShellCheck for the merged configuration (`--shellcheck-merged-yaml`)
 
 By default, ShellCheck only analyzes scripts from your local files: the entry file and its local includes.
