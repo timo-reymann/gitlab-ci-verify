@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="authentication-with-gitlab.html">
+        <link rel="prev" href="Config-file.html">
       
       
         <link rel="next" href="Ignore-findings.html">
@@ -310,7 +310,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../findings/GL-101.html" class="md-tabs__link">
+        <a href="../findings/FMT-1.html" class="md-tabs__link">
           
   
   
@@ -507,6 +507,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="Config-file.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -602,6 +630,17 @@
     <span class="md-ellipsis">
       
         ShellCheck for the merged configuration (--shellcheck-merged-yaml)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatting-check-shfmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatting check (--shfmt)
       
     </span>
   </a>
@@ -1176,6 +1215,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../findings/FMT-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FMT-1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../findings/GL-101.html" class="md-nav__link">
         
   
@@ -1437,6 +1504,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#formatting-check-shfmt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatting check (--shfmt)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1510,6 +1588,7 @@
 <p>You can get a full list by running</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>gitlab-ci-verify<span class="w"> </span>--help
 </span></code></pre></div>
+<p>Some flags have a counterpart in the <a href="Config-file.html">config file</a>. The flag wins when it is set.</p>
 <h2 id="validating-a-feature-branch-lint-ref">Validating a feature branch (<code>--lint-ref</code>)</h2>
 <p>By default the CI Lint API resolves <code>include</code> entries, such as CI/CD components, against the default branch
 of your project. When your pipeline includes a component pinned to the current commit, for example
@@ -1543,6 +1622,7 @@ This keeps every finding mapped to a file and line you can fix.</p>
 <p>Pass <code>--shellcheck-merged-yaml</code> to also analyze the <code>merged_yaml</code> returned by the CI Lint API:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>gitlab-ci-verify<span class="w"> </span>--shellcheck-merged-yaml
 </span></code></pre></div>
+<p>The flag can also be set with <code>shellcheck.merged_yaml</code> in the <a href="Config-file.html">config file</a>.</p>
 <p>Scripts that are identical to a local script, and lines that are unchanged compared to the local job, are skipped,
 so findings are not reported twice.</p>
 <p>The merged YAML contains no information about where a script came from. Findings from it are therefore marked with
@@ -1550,6 +1630,18 @@ so findings are not reported twice.</p>
 if it exists there, otherwise for the entry file without a line number.</p>
 <p>This requires the CI Lint API. When it isn't used (<code>--no-lint-api</code>, <code>--no-lint-api-in-ci</code>) or the pipeline is
 invalid, only local scripts are analyzed.</p>
+<h2 id="formatting-check-shfmt">Formatting check (<code>--shfmt</code>)</h2>
+<p>Pass <code>--shfmt</code> to verify that shell scripts match the output of <a href="https://github.com/mvdan/sh/blob/master/cmd/shfmt/shfmt.1.snd">shfmt</a>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>gitlab-ci-verify<span class="w"> </span>--shfmt
+</span></code></pre></div>
+<p>Every script that shfmt would reformat produces a finding (<code>FMT-1</code>, severity <code>style</code>). The finding message
+shows the unformatted and the formatted version of the affected lines.</p>
+<p>The check is off by default, so existing pipelines do not get new findings until you enable it.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>gitlab-ci-verify<span class="w"> </span>--shfmt<span class="w"> </span>--exclude<span class="w"> </span>FMT-1
+</span></code></pre></div>
+<p>The flag can also be set with <code>shfmt.enabled</code> in the <a href="Config-file.html">config file</a>.</p>
+<p>Formatting style options live in the <code>shellformat</code> section of the <a href="Config-file.html">config file</a>.
+Scripts with <code>$[[ inputs.* ]]</code> interpolations are not checked, because GitLab resolves those before the script runs.</p>
 
 
 
