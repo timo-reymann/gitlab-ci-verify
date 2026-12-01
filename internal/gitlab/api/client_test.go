@@ -38,6 +38,7 @@ func TestClient_LintCiYaml(t *testing.T) {
 		name           string
 		projectSlug    string
 		ref            string
+		dryRun         bool
 		response       string
 		expectedResult *CiLintResult
 		verifier       func(request *http.Request)
@@ -64,6 +65,7 @@ func TestClient_LintCiYaml(t *testing.T) {
 			name:        "with ref runs dry run in ref context",
 			projectSlug: "org/group/project",
 			ref:         "feature-branch",
+			dryRun:      true,
 			response:    `{ "valid": true, "merged_yaml": "merged_yaml", "errors": [], "warnings": [] }`,
 			expectedResult: &CiLintResult{
 				Valid:      true,
@@ -73,6 +75,38 @@ func TestClient_LintCiYaml(t *testing.T) {
 			},
 			verifier: func(request *http.Request) {
 				assertRequestBodyContains(t, request, `"ref":"feature-branch"`, `"dry_run":true`)
+			},
+		},
+		{
+			name:        "with ref but without dry run does a static check",
+			projectSlug: "org/group/project",
+			ref:         "feature-branch",
+			dryRun:      false,
+			response:    `{ "valid": true, "merged_yaml": "merged_yaml", "errors": [], "warnings": [] }`,
+			expectedResult: &CiLintResult{
+				Valid:      true,
+				MergedYaml: "merged_yaml",
+				Errors:     []string{},
+				Warnings:   []string{},
+			},
+			verifier: func(request *http.Request) {
+				assertRequestBodyContains(t, request, `!"ref"`, `!"dry_run"`)
+			},
+		},
+		{
+			name:        "dry run without ref does a static check",
+			projectSlug: "org/group/project",
+			ref:         "",
+			dryRun:      true,
+			response:    `{ "valid": true, "merged_yaml": "merged_yaml", "errors": [], "warnings": [] }`,
+			expectedResult: &CiLintResult{
+				Valid:      true,
+				MergedYaml: "merged_yaml",
+				Errors:     []string{},
+				Warnings:   []string{},
+			},
+			verifier: func(request *http.Request) {
+				assertRequestBodyContains(t, request, `!"ref"`, `!"dry_run"`)
 			},
 		},
 		{
@@ -114,7 +148,7 @@ func TestClient_LintCiYaml(t *testing.T) {
 			defer server.Close()
 
 			client := NewClient(server.URL, "token")
-			result, err := client.LintCiYaml(context.TODO(), tc.projectSlug, []byte(""), tc.ref, true)
+			result, err := client.LintCiYaml(context.TODO(), tc.projectSlug, []byte(""), tc.ref, tc.dryRun)
 			if err != nil {
 				t.Fatal(err)
 			}
