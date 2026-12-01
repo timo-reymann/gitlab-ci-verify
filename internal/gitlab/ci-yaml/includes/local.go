@@ -29,25 +29,13 @@ func (l *LocalInclude) Equals(i Include) bool {
 }
 
 // ResolvePath resolves the path of the local include
-// If the path is absolute, it is resolved from the project root
-// If the path is relative, it is resolved from the source file that includes it
-func (l *LocalInclude) ResolvePath(projectDir, srcFile string) string {
+// Both absolute and relative include paths are resolved from the project root.
+func (l *LocalInclude) ResolvePath(projectDir, _ string) string {
 	if len(l.Path) < 1 {
 		return ""
 	}
 
-	// Absolute paths should always be resolved from the project root
-	if path.IsAbs(l.Path) {
-		return path.Join(projectDir, l.Path[1:])
-	}
-
-	// Relative paths should be resolved from the source file that includes them
-	srcDir := path.Dir(srcFile)
-	if path.IsAbs(srcDir) {
-		return path.Join(srcDir, l.Path)
-	}
-
-	return path.Join(projectDir, srcDir, l.Path)
+	return path.Join(projectDir, strings.TrimPrefix(l.Path, "/"))
 }
 
 // IsGlobPattern returns true if the path contains glob pattern characters supported by GitLab
