@@ -4808,7 +4808,7 @@ The following copyright holder information relates to the license(s) above:
 Copyright 2023 Segment
 ----
 
-Package: github.com/sergi/go-diff:1.4.0
+Package: github.com/sergi/go-diff:1.4.5
 
 This package contains the file LICENSE with the following contents:
 
