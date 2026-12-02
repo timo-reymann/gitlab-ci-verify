@@ -1,3 +1,17 @@
+## [3.0.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.2...v3.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* support ref-aware static CI linting via GraphQL (#279)
+
+### Features
+
+* support ref-aware static CI linting via GraphQL ([#279](https://github.com/timo-reymann/gitlab-ci-verify/issues/279)) ([82d03d0](https://github.com/timo-reymann/gitlab-ci-verify/commit/82d03d0086cad68a21fe9cd31027e13b33492d79))
+
+### Bug Fixes
+
+* resolve local includes from the repository root ([b8dea38](https://github.com/timo-reymann/gitlab-ci-verify/commit/b8dea387f74491e01560bc0c7b35133928a1c446))
+
 ## [2.14.2](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.1...v2.14.2) (2026-12-02)
 
 ### Bug Fixes
