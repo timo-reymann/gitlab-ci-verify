@@ -1599,16 +1599,17 @@ In this mode the CI Lint API runs a pipeline simulation (dry run) instead of the
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>gitlab-ci-verify<span class="w"> </span>--lint-ref<span class="w"> </span><span class="s2">"</span><span class="nv">$CI_COMMIT_REF_NAME</span><span class="s2">"</span>
 </span></code></pre></div>
 <h3 id="dry-run-lint-dry-run">Dry run (<code>--lint-dry-run</code>)</h3>
-<p>By default <code>--lint-ref</code> makes the CI Lint API run a pipeline simulation (dry run), because GitLab only honors the
-ref in that mode. A dry run only simulates push pipelines, so configurations that only produce jobs for other
+<p>By default <code>--lint-ref</code> makes the REST CI Lint API run a pipeline simulation (dry run). A dry run only simulates push pipelines, so configurations that only produce jobs for other
 pipeline sources, for example merge request pipelines, can fail with a "no visible jobs" error.</p>
-<p>Pass <code>--lint-dry-run=false</code> to do the static check instead:</p>
+<p>Pass <code>--lint-dry-run=false</code> to do a static check in the context of the specified ref instead:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>gitlab-ci-verify<span class="w"> </span>--lint-ref<span class="w"> </span><span class="s2">"</span><span class="nv">$CI_COMMIT_REF_NAME</span><span class="s2">"</span><span class="w"> </span>--lint-dry-run<span class="o">=</span><span class="nb">false</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The GitLab CI Lint API only uses the ref for a dry run. With <code>--lint-dry-run=false</code> the ref is not sent,
-so includes are resolved against the default branch of the project again.</p>
+<p>The REST CI Lint API only supports the ref during a dry run. For ref-aware static validation, the verifier uses
+the GitLab GraphQL <code>ciLint</code> mutation instead. This requires a GitLab instance that supports the mutation and
+direct access to <code>/api/graphql</code> (the CI Lint API proxy currently supports REST only). If GraphQL is unavailable,
+validation fails rather than silently checking the default branch.</p>
 </div>
 <p><code>--lint-dry-run</code> has no effect without <code>--lint-ref</code>.</p>
 <h2 id="shellcheck-for-the-merged-configuration-shellcheck-merged-yaml">ShellCheck for the merged configuration (<code>--shellcheck-merged-yaml</code>)</h2>
