@@ -1,3 +1,9 @@
+## [2.14.2](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.1...v2.14.2) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** update module github.com/sergi/go-diff to v1.4.5 ([0c197f7](https://github.com/timo-reymann/gitlab-ci-verify/commit/0c197f73d75f4871fb2933f3e6cf7f1db0f631f5))
+
 ## [2.14.1](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.0...v2.14.1) (2026-12-01)
 
 ### Bug Fixes
