@@ -32,7 +32,7 @@ type ValidationResultInput struct {
 	BaseUrlOverwrite string
 	CiYaml           []byte
 	// LintRef is an optional branch or tag the CI YAML is validated against.
-	// When set (and LintDryRun is true), the lint API validates in the context of the ref instead of the default branch
+	// When set, the lint API validates in the context of the ref instead of the default branch
 	LintRef string
 	// LintDryRun controls whether the lint API runs a pipeline simulation (dry run) when LintRef is set.
 	// A dry run only simulates push pipelines, so e.g. merge request pipelines have no visible jobs.
@@ -75,7 +75,9 @@ func GetFirstValidationResult(vri *ValidationResultInput) (*VerificationResultWi
 				},
 				occurredErrs: occurredErrs,
 			}
-			logging.Verbose("lint request succeeded for remote", remoteInfo.Hostname, ": valid =", lintRes.Valid)
+			if err == nil && lintRes != nil {
+				logging.Verbose("lint request succeeded for remote", remoteInfo.Hostname, ": valid =", lintRes.Valid)
+			}
 		}(&remoteInfo)
 	}
 	var err error

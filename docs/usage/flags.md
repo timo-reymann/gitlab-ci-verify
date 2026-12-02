@@ -26,19 +26,20 @@ gitlab-ci-verify --lint-ref "$CI_COMMIT_REF_NAME"
 
 ### Dry run (`--lint-dry-run`)
 
-By default `--lint-ref` makes the CI Lint API run a pipeline simulation (dry run), because GitLab only honors the
-ref in that mode. A dry run only simulates push pipelines, so configurations that only produce jobs for other
+By default `--lint-ref` makes the REST CI Lint API run a pipeline simulation (dry run). A dry run only simulates push pipelines, so configurations that only produce jobs for other
 pipeline sources, for example merge request pipelines, can fail with a "no visible jobs" error.
 
-Pass `--lint-dry-run=false` to do the static check instead:
+Pass `--lint-dry-run=false` to do a static check in the context of the specified ref instead:
 
 ```bash
 gitlab-ci-verify --lint-ref "$CI_COMMIT_REF_NAME" --lint-dry-run=false
 ```
 
 !!! note
-    The GitLab CI Lint API only uses the ref for a dry run. With `--lint-dry-run=false` the ref is not sent,
-    so includes are resolved against the default branch of the project again.
+    The REST CI Lint API only supports the ref during a dry run. For ref-aware static validation, the verifier uses
+    the GitLab GraphQL `ciLint` mutation instead. This requires a GitLab instance that supports the mutation and
+    direct access to `/api/graphql` (the CI Lint API proxy currently supports REST only). If GraphQL is unavailable,
+    validation fails rather than silently checking the default branch.
 
 `--lint-dry-run` has no effect without `--lint-ref`.
 

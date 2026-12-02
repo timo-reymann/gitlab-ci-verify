@@ -45,9 +45,13 @@ func (g *Client) NewRequestWithContext(ctx context.Context, method, path string,
 
 // LintCiYaml against the api for a project
 // When ref is not empty, the lint API validates the pipeline in the context of the given branch or tag instead of the
-// default branch of the project. The API only honors the ref as part of a pipeline simulation, so the ref and the
-// dry_run parameter are only sent when both ref is set and dryRun is true. Otherwise only a static check is done.
+// default branch of the project. Use GraphQL for static validation with a ref, because the REST API
+// only honors the ref during pipeline simulation.
 func (g *Client) LintCiYaml(ctx context.Context, projectSlug string, ciYaml []byte, ref string, dryRun bool) (*CiLintResult, error) {
+	if ref != "" && !dryRun {
+		return g.lintCiYamlGraphQL(ctx, projectSlug, ciYaml, ref)
+	}
+
 	payload := map[string]any{
 		"content": string(ciYaml),
 	}
