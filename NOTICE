@@ -2369,7 +2369,7 @@ Copyright 2017 Sourced Technologies S.L.
 Copyright 2022 The Flux authors.
 ----
 
-Package: github.com/go-git/go-git/v5:5.19.3
+Package: github.com/go-git/go-git/v5:5.19.4
 
 This package contains the file LICENSE with the following contents:
 
@@ -4478,7 +4478,7 @@ Copyright 2015 xeipuuv
 Copyright 2015 xeipuuv ( https://github.com/xeipuuv )
 ----
 
-Package: github.com/pjbgf/sha1cd:0.7.0
+Package: github.com/pjbgf/sha1cd:0.8.0
 
 This package contains the file LICENSE with the following contents:
 
@@ -6751,7 +6751,7 @@ Copyright 2011-2016 Canonical Ltd.
 Copyright 2025 The go-yaml Project Contributors
 ----
 
-Package: golang.org/x/crypto:0.56.0
+Package: golang.org/x/crypto:0.59.0
 
 This package contains the file LICENSE with the following contents:
 
@@ -6960,7 +6960,7 @@ copied and put under another distribution licence
 
 ----
 
-Package: golang.org/x/net:0.58.0
+Package: golang.org/x/net:0.62.0
 
 This package contains the file LICENSE with the following contents:
 
@@ -7089,7 +7089,7 @@ shall terminate as of the date such litigation is filed.
 
 ----
 
-Package: golang.org/x/sys:0.48.0
+Package: golang.org/x/sys:0.50.0
 
 This package contains the file LICENSE with the following contents:
 
