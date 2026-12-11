@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/timo-reymann/gitlab-ci-verify/compare/v3.0.0...v3.0.1) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update dependency gitlab-ci-verify-bin to v3 ([#285](https://github.com/timo-reymann/gitlab-ci-verify/issues/285)) ([2fafb53](https://github.com/timo-reymann/gitlab-ci-verify/commit/2fafb53b1c3893c81b3df5c29038a46a65799a31))
+* **deps:** update module github.com/go-git/go-git/v5 to v5.19.4 ([#281](https://github.com/timo-reymann/gitlab-ci-verify/issues/281)) ([3087a14](https://github.com/timo-reymann/gitlab-ci-verify/commit/3087a14ebc8f6fcfd0973dd434c9f35f2078cdc5))
+
 ## [3.0.0](https://github.com/timo-reymann/gitlab-ci-verify/compare/v2.14.2...v3.0.0) (2026-12-02)
 
 ### ⚠ BREAKING CHANGES

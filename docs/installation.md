@@ -8,7 +8,7 @@ To check your Gitlab CI YAML before pushing or even as part of CI itself.
 
 ```yaml
 - repo: https://github.com/timo-reymann/gitlab-ci-verify
-  rev: v3.0.0
+  rev: v3.0.1
   hooks:
     - id: gitlab-ci-verify
 ```
