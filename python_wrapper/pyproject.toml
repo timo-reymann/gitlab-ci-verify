@@ -18,7 +18,7 @@ classifiers =  [
 ]
 
 dependencies = [
-    "gitlab-ci-verify-bin==2.*",
+    "gitlab-ci-verify-bin==3.*",
     "coverage==7.17.*"
 ]
 
