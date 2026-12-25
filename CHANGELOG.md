@@ -1,3 +1,9 @@
+## [3.0.2](https://github.com/timo-reymann/gitlab-ci-verify/compare/v3.0.1...v3.0.2) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update module github.com/go-git/go-git/v5 to v5.19.5 ([#286](https://github.com/timo-reymann/gitlab-ci-verify/issues/286)) ([cb20131](https://github.com/timo-reymann/gitlab-ci-verify/commit/cb201317145a008a49b121d99e5156ddae6c4b14))
+
 ## [3.0.1](https://github.com/timo-reymann/gitlab-ci-verify/compare/v3.0.0...v3.0.1) (2026-12-11)
 
 ### Bug Fixes
