@@ -554,6 +554,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install with homebrew
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install with homebrew">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#brew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brew
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manual" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1688,6 +1716,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-with-homebrew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install with homebrew
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install with homebrew">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#brew" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brew
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#manual" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1809,7 +1865,7 @@
 <h2 id="pre-commit">pre-commit</h2>
 <p>To check your Gitlab CI YAML before pushing or even as part of CI itself.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">repo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/timo-reymann/gitlab-ci-verify</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v3.0.1</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">rev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v3.0.2</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">hooks</span><span class="p">:</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gitlab-ci-verify</span>
 </span></code></pre></div>
@@ -1865,16 +1921,22 @@ the <a href="https://pypi.org/project/gitlab-ci-verify/">gitlab-ci-verify python
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span>gitlab-ci-verify
 </span></code></pre></div>
 <p>For more details check the <a href="usage/python-library.html">Use with python guide</a></p>
+<h2 id="install-with-homebrew">Install with homebrew</h2>
+<p>On macOS you can install gitlab-ci-verify via homebrew:</p>
+<h5 id="brew">brew</h5>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>brew<span class="w"> </span>tap<span class="w"> </span>timo-reymann/gitlab-ci-verify
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>brew<span class="w"> </span>install<span class="w"> </span>gitlab-ci-verify
+</span></code></pre></div>
 <h2 id="manual">Manual</h2>
 <h3 id="linux-64-bit">Linux (64-bit)</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/download/<span class="k">$(</span>curl<span class="w"> </span>-Lso<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span>%<span class="o">{</span>url_effective<span class="o">}</span><span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'[^/]*$'</span><span class="k">)</span>/gitlab-ci-verify_linux-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>chmod<span class="w"> </span>+x<span class="w"> </span>gitlab-ci-verify_linux-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>gitlab-ci-verify_linux-amd64<span class="w"> </span>/usr/local/bin/gitlab-ci-verify
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/download/<span class="k">$(</span>curl<span class="w"> </span>-Lso<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span>%<span class="o">{</span>url_effective<span class="o">}</span><span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'[^/]*$'</span><span class="k">)</span>/gitlab-ci-verify_linux-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>chmod<span class="w"> </span>+x<span class="w"> </span>gitlab-ci-verify_linux-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>gitlab-ci-verify_linux-amd64<span class="w"> </span>/usr/local/bin/gitlab-ci-verify
 </span></code></pre></div>
 <h3 id="darwin-intel">Darwin (Intel)</h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/download/<span class="k">$(</span>curl<span class="w"> </span>-Lso<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span>%<span class="o">{</span>url_effective<span class="o">}</span><span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'[^/]*$'</span><span class="k">)</span>/gitlab-ci-verify_darwin-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>chmod<span class="w"> </span>+x<span class="w"> </span>gitlab-ci-verify_darwin-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>gitlab-ci-verify_darwin-amd64<span class="w"> </span>/usr/local/bin/gitlab-ci-verify
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-LO<span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/download/<span class="k">$(</span>curl<span class="w"> </span>-Lso<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span>%<span class="o">{</span>url_effective<span class="o">}</span><span class="w"> </span>https://github.com/timo-reymann/gitlab-ci-verify/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'[^/]*$'</span><span class="k">)</span>/gitlab-ci-verify_darwin-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>chmod<span class="w"> </span>+x<span class="w"> </span>gitlab-ci-verify_darwin-amd64<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>gitlab-ci-verify_darwin-amd64<span class="w"> </span>/usr/local/bin/gitlab-ci-verify
 </span></code></pre></div>
 <h3 id="windows">Windows</h3>
 <p>Download the latest <a href="https://github.com/timo-reymann/gitlab-ci-verify/releases/latest">release</a> for Windows and put in
