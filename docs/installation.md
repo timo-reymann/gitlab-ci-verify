@@ -86,6 +86,17 @@ pip install gitlab-ci-verify
 
 For more details check the [Use with python guide](./usage/python-library.md)
 
+## Install with homebrew
+
+On macOS you can install gitlab-ci-verify via homebrew:
+
+##### brew
+
+```bash
+brew tap timo-reymann/gitlab-ci-verify
+brew install gitlab-ci-verify
+```
+
 ## Manual
 
 ### Linux (64-bit)
