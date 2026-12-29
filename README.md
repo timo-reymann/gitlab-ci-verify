@@ -19,9 +19,7 @@ gitlab-ci-verify
 [![Go Report Card](https://goreportcard.com/badge/github.com/timo-reymann/gitlab-ci-verify)](https://goreportcard.com/report/github.com/timo-reymann/gitlab-ci-verify)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=timo-reymann_gitlab-ci-verify&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=timo-reymann_gitlab-ci-verify)
 
-<p align="center">
-    Validate and lint your gitlab ci files using ShellCheck, the Gitlab API, curated checks or even build your own checks
-</p>
+Validate and lint your gitlab ci files using ShellCheck, the Gitlab API, curated checks or even build your own checks
 
 ## Background
 
