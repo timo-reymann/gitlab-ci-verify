@@ -1,5 +1,6 @@
 gitlab-ci-verify
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![GitHub Release](https://img.shields.io/github/v/release/timo-reymann/gitlab-ci-verify?label=version)](https://github.com/timo-reymann/gitlab-ci-verify/releases/latest)
 [![PyPI version](https://badge.fury.io/py/gitlab-ci-verify.svg)](https://pypi.org/project/gitlab-ci-verify)
 [![PyPI - Downloads](https://img.shields.io/pypi/dm/gitlab-ci-verify)](https://pypi.org/project/gitlab-ci-verify)
@@ -19,34 +20,7 @@ gitlab-ci-verify
     Validate and lint your gitlab ci files using ShellCheck, the Gitlab API, curated checks or even build your own checks
 </p>
 
-## Features
-
-- ShellCheck for scripts
-- Validation against Pipeline Lint API for project
-- Curated checks for common mistakes (feel free to [contribute new ones](https://gitlab-ci-verify.timo-reymann.de/add-builtin-check.html))
-- Automatic detection of the current gitlab project with an option to overwrite
-- Available as pre-commit hook
-- Usable to valid dynamically generated pipelines using the [python wrapper](https://gitlab-ci-verify.timo-reymann.de/usage/python-library.html)
-- Support for *gitlab.com* and self-hosted instances
-- Support for [custom policies](https://gitlab-ci-verify.timo-reymann.de/extending/writing-custom-policies.html) written
-  in [Rego](https://www.openpolicyagent.org/docs/latest/policy-language/)
-- Resolve and validate
-  includes ([how it works and limitations](https://gitlab-ci-verify.timo-reymann.de/how-it-works/include-resolution.html))
-
-## Installation
-
-See the [Installation section](https://gitlab-ci-verify.timo-reymann.de/installation.html) in the documentation.
-
-## Documentation
-
-You can find the full documentation on [GitHub Pages](https://gitlab-ci-verify.timo-reymann.de/), including:
-
-- How it works
-- How to add new checks
-- How to write custom policies using rego
-- How to authenticate with GitLab
-
-## Motivation
+## Background
 
 Unfortunately, GitLab didn't provide a tool to validate CI configuration for quite a while.
 Now that changed with the `glab` CLI providing `glab ci lint` but it is quite limited and under the hood just calls the
@@ -63,6 +37,44 @@ Completed in the future some
 rules to lint that common patterns are working as intended by GitLab
 and void them from being pushed and leading to unexpected behavior.
 
+## Install
+
+See the [Installation section](https://gitlab-ci-verify.timo-reymann.de/installation.html) in the documentation.
+
+## Features
+
+- ShellCheck for scripts
+- Validation against Pipeline Lint API for project
+- Curated checks for common mistakes (feel free to [contribute new ones](https://gitlab-ci-verify.timo-reymann.de/add-builtin-check.html))
+- Automatic detection of the current gitlab project with an option to overwrite
+- Available as pre-commit hook
+- Usable to valid dynamically generated pipelines using the [python wrapper](https://gitlab-ci-verify.timo-reymann.de/usage/python-library.html)
+- Support for *gitlab.com* and self-hosted instances
+- Support for [custom policies](https://gitlab-ci-verify.timo-reymann.de/extending/writing-custom-policies.html) written
+  in [Rego](https://www.openpolicyagent.org/docs/latest/policy-language/)
+- Resolve and validate
+  includes ([how it works and limitations](https://gitlab-ci-verify.timo-reymann.de/how-it-works/include-resolution.html))
+
+## Documentation
+
+You can find the full documentation on [GitHub Pages](https://gitlab-ci-verify.timo-reymann.de/), including:
+
+- How it works
+- How to add new checks
+- How to write custom policies using rego
+- How to authenticate with GitLab
+
+## Credits
+
+This whole project wouldn't be possible with the great work of the
+following libraries/tools:
+
+- [Shellcheck by koalaman](https://github.com/koalaman/shellcheck)
+- [go stdlib](https://github.com/golang/go)
+- [pflag by spf13](https://github.com/spf13/pflag)
+- [go-yaml](https://github.com/go-yaml/yaml), which I forked
+  to [timo-reymann/go-yaml](https://github.com/timo-reymann/go-yaml)
+
 ## Contributing
 
 I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
@@ -75,13 +87,5 @@ I love your input! I want to make contributing to this project as easy and trans
 
 To get started, please read the [Contribution Guidelines](./CONTRIBUTING.md).
 
-## Credits
-
-This whole project wouldn't be possible with the great work of the
-following libraries/tools:
-
-- [Shellcheck by koalaman](https://github.com/koalaman/shellcheck)
-- [go stdlib](https://github.com/golang/go)
-- [pflag by spf13](https://github.com/spf13/pflag)
-- [go-yaml](https://github.com/go-yaml/yaml), which I forked
-  to [timo-reymann/go-yaml](https://github.com/timo-reymann/go-yaml)
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
